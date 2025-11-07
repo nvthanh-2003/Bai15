@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Các Hàm Cơ Bản Trong JavaScript</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+        }
+        h2 {
+            color: #2a52be;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+            margin-top: 20px;
+        }
+        .result-box {
+            background-color: #f4f4f9;
+            border: 1px solid #ccc;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        .code {
+            font-family: monospace;
+            background-color: #e6e6e6;
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Kết Quả Thực Thi Các Hàm JavaScript</h1>
+<div id="output"></div>
+
+<script>
+    const outputDiv = document.getElementById('output');
+    let html = '';
+
+    // Hàm tiện ích để hiển thị kết quả
+    function displayResult(title, description, result) {
+        html += `
+                <div class="result-box">
+                    <h2>${title}</h2>
+                    <p><strong>Mô tả:</strong> ${description}</p>
+                    <p><strong>Kết quả:</strong> ${result}</p>
+                </div>
+            `;
+    }
+
+    // ======================================================
+    //                  1. Tính bình phương
+    // ======================================================
+    function square(num) {
+        return num * num;
+    }
+
+    const numSquare = 9;
+    const resultSquare = square(numSquare);
+    displayResult(
+        '1. Tính Bình Phương',
+        `Tính bình phương của <span class="code">${numSquare}</span>.`,
+        `<span class="code">square(${numSquare})</span> = ${resultSquare}`
+    );
+
+    // ======================================================
+    //             2. Tính diện tích và chu vi hình tròn
+    // ======================================================
+    const PI = Math.PI;
+
+    function calculateArea(radius) {
+        return PI * square(radius);
+    }
+    function calculatePerimeter(radius) {
+        return 2 * PI * radius;
+    }
+
+    const radius = 5;
+    const areaResult = calculateArea(radius).toFixed(2);
+    const perimeterResult = calculatePerimeter(radius).toFixed(2);
+
+    displayResult(
+        '2. Diện Tích & Chu Vi Hình Tròn (R=5)',
+        `Tính diện tích và chu vi hình tròn với bán kính <span class="code">${radius}</span>. (Làm tròn 2 chữ số)`,
+        `Diện tích: <span class="code">calculateArea(${radius})</span> = ${areaResult}<br>
+             Chu vi: <span class="code">calculatePerimeter(${radius})</span> = ${perimeterResult}`
+    );
+
+    // ======================================================
+    //                  3. Tính giai thừa
+    // ======================================================
+    function factorial(n) {
+        if (n < 0) {
+            return 'Không tính giai thừa cho số âm';
+        }
+        if (n === 0 || n === 1) {
+            return 1;
+        }
+        let result = 1;
+        for (let i = 2; i <= n; i++) {
+            result *= i;
+        }
+        return result;
+    }
+
+    const numFactorial = 5;
+    const resultFactorial = factorial(numFactorial);
+    displayResult(
+        '3. Tính Giai Thừa',
+        `Tính giai thừa của <span class="code">${numFactorial}</span>.`,
+        `<span class="code">factorial(${numFactorial})</span> = ${resultFactorial} (Tức là 5! = 120)`
+    );
+    // ======================================================
+    //                  4. Kiểm tra ký tự số
+    // ======================================================
+    function isDigit(char) {
+        // Đảm bảo đầu vào là một ký tự duy nhất
+        if (typeof char !== 'string' || char.length !== 1) {
+            return false;
+        }
+        // Sử dụng biểu thức chính quy (regex) để kiểm tra ký tự số từ '0' đến '9'
+        return /[0-9]/.test(char);
+        // Hoặc: return char >= '0' && char <= '9';
+    }
+
+    const char1 = '5';
+    const char2 = 'A';
+    displayResult(
+        '4. Kiểm Tra Ký Tự Số',
+        `Kiểm tra ký tự <span class="code">'${char1}'</span> và <span class="code">'${char2}'</span>.`,
+        `<span class="code">isDigit('${char1}')</span> = ${isDigit(char1)}<br>
+             <span class="code">isDigit('${char2}')</span> = ${isDigit(char2)}`
+    );
+
+    // ======================================================
+    //                  5. Tìm số nguyên nhỏ nhất
+    // ======================================================
+    function findMin(a, b, c) {
+        return Math.min(a, b, c);
+    }
+
+    const numsMin = [10, -5, 23];
+    const resultMin = findMin(numsMin[0], numsMin[1], numsMin[2]);
+    displayResult(
+        '5. Tìm Số Nguyên Nhỏ Nhất',
+        `Tìm số nhỏ nhất trong 3 số <span class="code">${numsMin.join(', ')}</span>.`,
+        `<span class="code">findMin(${numsMin.join(', ')})</span> = ${resultMin}`
+    );
+
+    // ======================================================
+    //                  6. Kiểm tra số nguyên dương
+    // ======================================================
+    function isPositiveInteger(num) {
+        // Kiểm tra: là số, là số nguyên, và lớn hơn 0
+        return Number.isInteger(num) && num > 0;
+    }
+
+    const numPos1 = 15;
+    const numPos2 = -8;
+    const numPos3 = 3.14;
+
+    displayResult(
+        '6. Kiểm Tra Số Nguyên Dương',
+        `Kiểm tra các số <span class="code">${numPos1}</span>, <span class="code">${numPos2}</span>, <span class="code">${numPos3}</span>.`,
+        `<span class="code">isPositiveInteger(${numPos1})</span> = ${isPositiveInteger(numPos1)}<br>
+             <span class="code">isPositiveInteger(${numPos2})</span> = ${isPositiveInteger(numPos2)}<br>
+             <span class="code">isPositiveInteger(${numPos3})</span> = ${isPositiveInteger(numPos3)}`
+    );
+
+    // ======================================================
+    //                  7. Đổi chỗ hai số nguyên
+    // ======================================================
+    function swapNumbers(obj) {
+        let temp = obj.number1;
+        obj.number1 = obj.number2;
+        obj.number2 = temp;
+    }
+
+    const swapPair = { number1: 50, number2: 100 };
+    const beforeSwap = `number1=${swapPair.number1}, number2=${swapPair.number2}`;
+    swapNumbers(swapPair); // Thực hiện đổi chỗ
+    const afterSwap = `number1=${swapPair.number1}, number2=${swapPair.number2}`;
+
+    displayResult(
+        '7. Đổi Chỗ Hai Số Nguyên',
+        `Đổi chỗ <span class="code">number1=50</span> và <span class="code">number2=100</span> (Sử dụng đối tượng).`,
+        `Trước khi đổi chỗ: ${beforeSwap}<br>
+             Sau khi đổi chỗ: ${afterSwap}`
+    );
+    // ======================================================
+    //                  8. Đảo ngược mảng
+    // ======================================================
+    function reverseArray(arr) {
+        return arr.slice().reverse();
+    } // <<< ĐÃ THÊM DẤU NGOẶC NHỌN ĐÓNG
+
+    const arrayToReverse = [1, 2, 3, 4, 5];
+    const reversedArray = reverseArray(arrayToReverse);
+    displayResult(
+        '8. Đảo Ngược Mảng',
+        `Đảo ngược mảng <span class="code">[${arrayToReverse.join(', ')}]</span>.`,
+        `Mảng gốc: <span class="code">[${arrayToReverse.join(', ')}]</span><br>
+     Mảng sau khi đảo ngược: <span class="code">[${reversedArray.join(', ')}]</span>`
+    );
+
+    // ======================================================
+    //                  9. Kiểm tra ký tự trong mảng
+    // ======================================================
+    function countCharInArray(charArray, targetChar) {
+        let count = 0;
+        // Chuyển ký tự mục tiêu sang chữ thường để kiểm tra không phân biệt chữ hoa/thường (tùy chọn)
+        const lowerTarget = targetChar.toLowerCase();
+
+        for (const char of charArray) {
+            if (char.toLowerCase() === lowerTarget) {
+                count++;
+            }
+        }
+
+        return count > 0 ? count : -1;
+    }
+
+    const charArr = ['a', 'b', 'C', 'd', 'A', 'e', 'c', 'a'];
+    const targetChar1 = 'A';
+    const targetChar2 = 'Z';
+
+    const count1 = countCharInArray(charArr, targetChar1);
+    const count2 = countCharInArray(charArr, targetChar2);
+
+    displayResult(
+        '9. Kiểm Tra Ký Tự Trong Mảng',
+        `Kiểm tra ký tự <span class="code">'${targetChar1}'</span> và <span class="code">'${targetChar2}'</span> trong mảng <span class="code">[${charArr.join(', ')}]</span>.`,
+        `<span class="code">'${targetChar1}'</span> xuất hiện: ${count1} lần<br>
+             <span class="code">'${targetChar2}'</span> xuất hiện: ${count2} lần`
+    );
+
+    // Hiển thị tất cả kết quả ra màn hình
+    outputDiv.innerHTML = html;
+</script>
+</body>
+</html>

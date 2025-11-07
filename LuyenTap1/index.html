@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập JavaScript Cơ Bản</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        h2 {
+            color: navy;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 5px;
+        }
+        #output {
+            margin-top: 15px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            background-color: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div id="output">
+    <p>Kết quả Bài 2 và Bài 5 sẽ được hiển thị ở đây.</p>
+</div>
+
+<script>
+    // Lấy tham chiếu đến khu vực hiển thị kết quả
+    const outputDiv = document.getElementById('output');
+    let htmlContent = '';
+
+    // ======================================================
+    //                  BÀI 1: alertMessage()
+    // ======================================================
+
+    function alertMessage() {
+        alert("Xin chào");
+    }
+
+    // ======================================================
+    //                  BÀI 2: Tăng giá trị đối số
+    // ======================================================
+
+    function incrementAndReturn(num) {
+        num++;
+        return num;
+    }
+
+    // Gọi hàm và hiển thị kết quả
+    const initialValue = 15;
+    const resultB2 = incrementAndReturn(initialValue);
+
+    htmlContent += `
+            <h2>Bài 2: Tăng giá trị đối số</h2>
+            <p>Giá trị ban đầu: **${initialValue}**</p>
+            <p>Giá trị sau khi tăng 1 (Kết quả gọi hàm): **${resultB2}**</p>
+        `;
+
+    // ======================================================
+    //                  BÀI 3: So sánh và Trả về
+    // ======================================================
+
+    function compareAndSum(a, b) {
+        if (a > b) {
+            alert(`Tham số thứ nhất (${a}) lớn hơn tham số thứ hai (${b}).`);
+            // Hàm không trả về giá trị trong trường hợp này (void)
+        } else {
+            return a + b;
+        }
+    }
+
+    // Trường hợp 2: a <= b (Trả về tổng)
+    const sumResult = compareAndSum(3, 7);
+    // console.log("Bài 3 - Trường hợp tổng:", sumResult); // Kết quả: 10
+
+    // ======================================================
+    //                  BÀI 4: Thêm alert()
+    // ======================================================
+    function addNumbers() {
+        firstNum = 4;
+        secondNum = 8;
+        result = firstNum + secondNum;
+        return result;
+    }
+
+    let result = 0;
+
+    result = addNumbers();
+
+    // ======================================================
+    //                  BÀI 5: Tìm chòm sao
+    // ======================================================
+
+    const stars = ["Polaris", "Aldebaran", "Deneb", "Vega", "Altair", "Dubhe", "Regulus"];
+    const constellations = ["Ursa Minor", "Taurus", "Cygnus", "Lyra", "Aquila", "Ursa Major", "Leo"];
+
+    function findConstellation(starName) {
+        // Chuyển về chữ thường để tìm kiếm không phân biệt chữ hoa/thường
+        const normalizedStarName = starName.toLowerCase();
+
+        // Duyệt qua mảng stars
+        for (let i = 0; i < stars.length; i++) {
+            if (stars[i].toLowerCase() === normalizedStarName) {
+                // Nếu tìm thấy, trả về tên chòm sao tương ứng
+                return constellations[i];
+            }
+        }
+
+        // Nếu không tìm thấy
+        return null;
+    }
+
+    // --- Phần chính trong <body> để gọi hàm và hiển thị ---
+
+    // Sử dụng prompt để người dùng nhập tên ngôi sao
+    const starInput = prompt("Bài 5: Vui lòng nhập tên một ngôi sao (ví dụ: Vega):");
+
+    let resultB5HTML = `<h2>Bài 5: Tìm Chòm Sao</h2>`;
+
+    if (starInput) {
+        const constellationResult = findConstellation(starInput);
+
+        if (constellationResult) {
+            // Nếu tìm thấy ngôi sao, hiển thị tên chòm sao
+            resultB5HTML += `<p>Ngôi sao **${starInput}** thuộc chòm sao: <strong>${constellationResult}</strong></p>`;
+        } else {
+            // Nếu không tìm thấy, hiển thị thông báo phù hợp
+            resultB5HTML += `<p>❌ Không tìm thấy ngôi sao **${starInput}** trong danh sách.</p>`;
+        }
+    } else {
+        // Xử lý trường hợp người dùng hủy prompt hoặc để trống
+        resultB5HTML += `<p>Người dùng đã hủy hoặc không nhập tên ngôi sao.</p>`;
+    }
+
+    htmlContent += resultB5HTML;
+
+    // Cập nhật nội dung hiển thị ra màn hình
+    outputDiv.innerHTML = htmlContent;
+
+</script>
+</body>
+</html>
